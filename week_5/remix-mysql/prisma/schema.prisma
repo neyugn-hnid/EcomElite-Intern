@@ -16,10 +16,14 @@ datasource db {
 model User {
   id        Int      @id @default(autoincrement())
   name      String
-  age       Int
-  hometown  String
-  birthday  DateTime
-  phone     String
-  className String
+  email     String   @unique
+  password  String
+
+  age       Int?
+  hometown  String?
+  birthday  DateTime?
+  phone     String?
+  className String?
+
   createdAt DateTime @default(now())
 }

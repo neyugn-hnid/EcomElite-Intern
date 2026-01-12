@@ -12,6 +12,8 @@ export async function action({ request }: any) {
 
   await createUser({
     name: formData.get("name") as string,
+    email: formData.get("email") as string,
+    password: formData.get("password") as string,
     age: Number(formData.get("age")),
     hometown: formData.get("hometown") as string,
     birthday: new Date(formData.get("birthday") as string),
@@ -58,6 +60,8 @@ export default function Users() {
 
       <Form method="post">
         <input name="name" placeholder="Name" /> <br />
+        <input name="email" placeholder="Email" /> <br />
+        <input name="password" placeholder="Password" type="password" /> <br />
         <input name="age" placeholder="Age" /> <br />
         <input name="hometown" placeholder="Hometown" /> <br />
         <input type="date" name="birthday" /> <br />

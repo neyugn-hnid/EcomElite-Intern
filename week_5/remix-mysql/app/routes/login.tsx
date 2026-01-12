@@ -1,4 +1,5 @@
-import { Form, redirect } from "react-router";
+import { redirect } from "react-router";
+import LoginForm from "~/components/LoginForm";
 
 export async function action({ request }: any) {
   const formData = await request.formData();
@@ -12,10 +13,5 @@ export async function action({ request }: any) {
 }
 
 export default function Login() {
-  return (
-    <Form method="post">
-      <input name="email" placeholder="Email" />
-      <button>Login</button>
-    </Form>
-  );
+  return <LoginForm />;
 }

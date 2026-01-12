@@ -8,8 +8,8 @@ export default function Admin() {
       <h1>Admin Dashboard</h1>
 
       <nav>
-        <Link to="products">Products</Link> |{" "}
-        <Link to="users">Users</Link>
+        <Link to="users">Users</Link> |{" "}
+        <Link to="products">Products</Link>
       </nav>
 
       <hr />

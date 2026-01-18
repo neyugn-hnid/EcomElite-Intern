@@ -10,4 +10,6 @@ export default [
   route("admin", "routes/admin.tsx"),
   route("admin/products", "routes/admin.products.tsx"),
   route("admin/users", "routes/admin.users.tsx"),
+  route("settings", "routes/settings.tsx"),
+  route("logout", "routes/logout.tsx"),
 ] satisfies RouteConfig;

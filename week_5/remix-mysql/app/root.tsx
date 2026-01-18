@@ -10,7 +10,12 @@ import {
 import type { Route } from "./+types/root";
 import "./app.css";
 import 'bootstrap/dist/css/bootstrap.min.css';
+import "./styles/theme.css";
 import Header from "./components/Header";
+import { getUserId } from "./services/session.server";
+import prisma from "./utils/db.server";
+import { UserProvider } from "./contexts/UserContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
 
 
 export const links: Route.LinksFunction = () => [
@@ -25,6 +30,25 @@ export const links: Route.LinksFunction = () => [
     href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
   },
 ];
+
+export async function loader({ request }: Route.LoaderArgs) {
+  const userId = await getUserId(request);
+  if (!userId) {
+    return { user: null };
+  }
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { 
+      id: true, 
+      email: true, 
+      name: true,
+      // Uncomment khi đã có các fields này trong database
+      // role: true,
+      // permissions: true,
+    },
+  });
+  return { user };
+}
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -44,14 +68,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function App() {
+export default function App({ loaderData }: Route.ComponentProps) {
   return (
-    <>
-      <Header />
-      <main style={{ maxWidth: "1200px", margin: "0 auto", padding: "2rem 1rem" }}>
-        <Outlet />
-      </main>
-    </>
+    <ThemeProvider>
+      <UserProvider user={loaderData?.user || null}>
+        <Header />
+        <main style={{ maxWidth: "1200px", margin: "0 auto", padding: "2rem 1rem" }}>
+          <Outlet />
+        </main>
+      </UserProvider>
+    </ThemeProvider>
   );
 }
 
